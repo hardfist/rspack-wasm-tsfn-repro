@@ -1,0 +1,18 @@
+{
+  "name": "rspack-wasm-tsfn-repro",
+  "private": true,
+  "version": "0.0.0",
+  "license": "MIT",
+  "packageManager": "pnpm@10.26.2",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "smoke": "node ./repro.cjs --iterations 1",
+    "repro": "node ./repro.cjs --iterations 500",
+    "repro:gc": "node --expose-gc ./repro.cjs --iterations 240 --gc-after-close"
+  },
+  "dependencies": {
+    "@rspack/core": "2.0.0-beta.9"
+  }
+}
