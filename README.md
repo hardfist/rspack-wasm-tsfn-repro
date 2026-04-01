@@ -23,16 +23,14 @@ pnpm install
 Force the WASM binding and run repeated builds in the same process:
 
 ```bash
-NAPI_RS_FORCE_WASI=1 pnpm run repro
+NAPI_RS_FORCE_WASI=1 pnpm run repro -- --iterations 1000
 ```
 
-This runs:
+This mode is convenient for sharing, but it was not sufficient on my reruns:
 
-```bash
-node ./repro.cjs --iterations 500
-```
+- one rerun finished `1000/1000` without failure
 
-This mode is convenient for sharing, but flake frequency depends on the exact package version and environment.
+Treat this mode as a sanity check, not the main reproduction path.
 
 ### Option B: use a local rspack checkout
 
@@ -50,7 +48,7 @@ pnpm run build:js
 
 ```bash
 cd /path/to/rspack-wasm-tsfn-repro
-RSPACK_PATH=/path/to/rspack/packages/rspack NAPI_RS_FORCE_WASI=1 node ./repro.cjs --iterations 500
+RSPACK_PATH=/path/to/rspack/packages/rspack NAPI_RS_FORCE_WASI=1 pnpm run repro -- --iterations 1200
 ```
 
 The script will print which rspack source it loaded at startup.
@@ -62,11 +60,14 @@ On the machine used to minimize this case, failures typically show up after a fe
 - `memory access out of bounds`
 - buffer offset / `RangeError` from `@emnapi/core`
 
-One verified local run against a built rspack checkout failed at `225/600` with:
+Verified local runs against a built rspack checkout include:
 
 ```text
-worker (tid = 44) sent an error! memory access out of bounds
+225/600: worker (tid = 44) sent an error! memory access out of bounds
 Error [RuntimeError]: memory access out of bounds
+
+1067/1200: worker (tid = 43) sent an error! Invalid atomic access index
+RangeError: Invalid atomic access index
 ```
 
 ## Extra
@@ -80,7 +81,7 @@ NAPI_RS_FORCE_WASI=1 pnpm run smoke
 Loop with explicit GC after each close:
 
 ```bash
-NAPI_RS_FORCE_WASI=1 pnpm run repro:gc
+NAPI_RS_FORCE_WASI=1 pnpm run repro:gc -- --iterations 240
 ```
 
 That GC variant is useful for comparing behavior, but the primary repro is `pnpm run repro`.

@@ -9,8 +9,8 @@
   },
   "scripts": {
     "smoke": "node ./repro.cjs --iterations 1",
-    "repro": "node ./repro.cjs --iterations 500",
-    "repro:gc": "node --expose-gc ./repro.cjs --iterations 240 --gc-after-close"
+    "repro": "node ./repro.cjs",
+    "repro:gc": "node --expose-gc ./repro.cjs --gc-after-close"
   },
   "dependencies": {
     "@rspack/core": "2.0.0-beta.9"

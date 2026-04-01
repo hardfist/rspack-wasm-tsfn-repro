@@ -39,7 +39,9 @@ function parseArgs(argv) {
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    if (arg === "--iterations") {
+    if (arg === "--") {
+      continue;
+    } else if (arg === "--iterations") {
       options.iterations = Number(argv[++i]);
     } else if (arg === "--timeout-ms") {
       options.timeoutMs = Number(argv[++i]);
